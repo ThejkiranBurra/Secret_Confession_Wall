@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Feed | SecretWall</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- ─── HEADER ─── -->
+    <header>
+        <div class="header-logo"><span class="icon">🔒</span> SecretWall</div>
+        <div class="header-greeting"><span>●</span> Welcome back, <span id="header-user-name"></span>.</div>
+        <div class="search-bar">
+            <span style="color:var(--muted); font-size:0.85rem;">🔍</span>
+            <input type="text" id="search-input" placeholder="Search confessions..." oninput="filterCards()">
+        </div>
+        <div class="notif-btn">🔔</div>
+    </header>
+
+    <!-- ─── LEFT SIDEBAR ─── -->
+    <aside class="left">
+        <a class="nav-item active" href="/dashboard">🏠 Campus Feed</a>
+        <a class="nav-item" href="/history">📋 My History</a>
+
+        <div class="sidebar-spacer"></div>
+
+
+
+        <div class="user-card">
+            <div class="user-avatar">👤</div>
+            <div class="user-meta">
+                <div class="name" id="sb-user-name">Loading...</div>
+                <div class="status">● Online</div>
+            </div>
+            <a href="/logout"><button class="btn-logout-icon" title="Logout">↪</button></a>
+        </div>
+    </aside>
+
+    <!-- ─── MAIN FEED ─── -->
+    <main id="main-feed">
+        <div class="post-prompt" onclick="openModal('write-modal')">
+            <div class="prompt-avatar">👤</div>
+            <div class="prompt-input">What's your secret today?</div>
+            <div class="prompt-icon">✍️</div>
+        </div>
+
+        <div class="feed-header">
+            <span class="hash">#</span>
+            <h1 id="feed-title">Trending on Campus</h1>
+        </div>
+        <div class="cards-grid" id="cards-grid">
+            <div class="spinner"></div>
+        </div>
+    </main>
+
+    <!-- ─── RIGHT SIDEBAR ─── -->
+    <aside class="right">
+        <!-- Safe Space Rules -->
+        <div class="widget">
+            <h3>🛡️ Safe Space Rules</h3>
+            <ul class="rules-list">
+                <li>Be Kind & Supportive.</li>
+                <li>No Names (Anonymity First).</li>
+                <li>No Bullying.</li>
+                <li>Share responsibly.</li>
+            </ul>
+        </div>
+
+        <!-- Hot Topics -->
+        <div class="widget">
+            <h3>🔥 Hot Topics</h3>
+            <div class="hot-topics">
+                <span class="topic-tag">#finals_week</span>
+                <span class="topic-tag">#crush</span>
+                <span class="topic-tag">#campus_life</span>
+                <span class="topic-tag">#study_stress</span>
+                <span class="topic-tag">#hostel</span>
+                <span class="topic-tag">#placement</span>
+            </div>
+        </div>
+
+        <!-- Campus Mood -->
+        <div class="widget">
+            <h3>😶‍🌫️ Campus Mood</h3>
+            <div id="mood-container">
+                <div class="mood-item">
+                    <div class="mood-label"><span>Stressed</span><span id="mood-stressed">–</span></div>
+                    <div class="mood-bar">
+                        <div class="mood-fill" id="bar-stressed" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="mood-item">
+                    <div class="mood-label"><span>Funny</span><span id="mood-funny">–</span></div>
+                    <div class="mood-bar">
+                        <div class="mood-fill" id="bar-funny"
+                            style="width:0%; background:linear-gradient(to right,#10b981,#34d399)"></div>
+                    </div>
+                </div>
+                <div class="mood-item">
+                    <div class="mood-label"><span>Romantic</span><span id="mood-romantic">–</span></div>
+                    <div class="mood-bar">
+                        <div class="mood-fill" id="bar-romantic"
+                            style="width:0%; background:linear-gradient(to right,#ec4899,#f472b6)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ─── TOAST ─── -->
+    <div id="toast"></div>
+
+    <!-- ─── WRITE SECRET MODAL ─── -->
+    <div class="modal-overlay" id="write-modal">
+        <div class="modal">
+            <div class="modal-title">✍️ Share a Secret</div>
+            <div class="modal-sub">Your identity stays hidden. No names, just feels.</div>
+            <div class="form-group">
+                <label class="form-label">Category</label>
+                <select id="conf-category">
+                    <option value="General">💬 General</option>
+                    <option value="Study Stress">📚 Study Stress</option>
+                    <option value="Crush">❤️ Crush</option>
+                    <option value="Funny">😂 Funny</option>
+                    <option value="Hostel Life">🏠 Hostel Life</option>
+                    <option value="Placement">💼 Placement</option>
+                    <option value="Friendship">🤝 Friendship</option>
+                    <option value="Family">👪 Family</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Your Secret</label>
+                <textarea id="conf-text" placeholder="What's on your mind? (max 1000 chars)"
+                    maxlength="1000"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Secret Code <span style="color:var(--muted); font-size:0.72rem;">(min 4 chars
+                        — save this to edit/delete)</span></label>
+                <input type="password" id="conf-code" placeholder="e.g. mycode123" maxlength="50">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost" onclick="closeModal('write-modal')">Cancel</button>
+                <button class="btn-primary" id="post-btn" onclick="submitConfession()">Post Anonymously</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── EDIT MODAL ─── -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal">
+            <div class="modal-title">✏️ Edit Secret</div>
+            <div class="modal-sub">Enter your secret code to update.</div>
+            <div class="form-group">
+                <label class="form-label">Updated Text</label>
+                <textarea id="edit-text" placeholder="Updated confession..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Secret Code</label>
+                <input type="password" id="edit-code" placeholder="Your secret code">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost" onclick="closeModal('edit-modal')">Cancel</button>
+                <button class="btn-primary" onclick="confirmEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── DELETE MODAL ─── -->
+    <div class="modal-overlay" id="delete-modal">
+        <div class="modal">
+            <div class="modal-title">🗑️ Delete Secret</div>
+            <div class="modal-sub">This cannot be undone. Enter your secret code to confirm.</div>
+            <div class="form-group">
+                <label class="form-label">Secret Code</label>
+                <input type="password" id="delete-code" placeholder="Your secret code">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost" onclick="closeModal('delete-modal')">Cancel</button>
+                <button class="btn-primary" style="background:var(--danger);" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Vault | SecretWall</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="history.css">
+    <style>
+        /* Ensure history page layout fits the new neon content */
+        body {
+            grid-template-columns: var(--sidebar-w) 1fr !important;
+        }
+
+        .history-right {
+            min-width: 240px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── HEADER ─── -->
+    <header>
+        <div class="header-logo"><span class="icon">🔒</span> SecretWall</div>
+        <div class="header-greeting"><span>●</span> Welcome back, friend.</div>
+        <div class="search-bar">
+            <span style="color:var(--muted); font-size:0.85rem;">🔍</span>
+            <input type="text" id="search-input" placeholder="Search your secrets..." oninput="filterPosts()">
+        </div>
+        <div class="notif-btn">🔔</div>
+    </header>
+
+    <!-- ─── LEFT SIDEBAR ─── -->
+    <aside class="left">
+        <a class="nav-item" href="/dashboard">🏠 Campus Feed</a>
+        <a class="nav-item active" href="/history">📋 My History</a>
+
+        <div class="sidebar-spacer"></div>
+
+        <a class="btn-write" href="/dashboard">✍️ Write Secret</a>
+
+        <div class="user-card">
+            <div class="user-avatar">👤</div>
+            <div class="user-meta">
+                <div class="name" id="sb-user-name">Loading...</div>
+                <div class="status">● Online</div>
+            </div>
+            <a href="/logout"><button class="btn-logout-icon" title="Logout">↪</button></a>
+        </div>
+    </aside>
+
+    <!-- ─── MAIN ─── -->
+    <main id="history-main">
+
+        <!-- Profile Banner -->
+        <div class="profile-banner">
+            <div class="banner-avatar">👤</div>
+            <div class="banner-info">
+                <div class="banner-name" id="profile-name">Student #????</div>
+                <div class="banner-tag">Anonymous Member · SecretWall</div>
+            </div>
+            <div class="banner-stats">
+                <div class="bstat">
+                    <div class="bstat-value" id="stat-secrets">–</div>
+                    <div class="bstat-label">Secrets</div>
+                </div>
+                <div class="bstat">
+                    <div class="bstat-value hearts" id="stat-hearts">–</div>
+                    <div class="bstat-label">Hearts</div>
+                </div>
+                <div class="bstat">
+                    <div class="bstat-value" id="stat-laughs" style="color:#fbbf24;">–</div>
+                    <div class="bstat-label">Laughs</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="history-content">
+            <!-- Posts Panel -->
+            <div class="posts-panel">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab(this,'posts')">My Posts</button>
+                    <button class="tab" onclick="switchTab(this,'saved')">Saved</button>
+                </div>
+                <div id="posts-list">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <!-- Right Widgets -->
+            <div class="history-right">
+                <div class="h-widget">
+                    <h3>📊 Activity</h3>
+                    <div class="activity-row"><span>Total Reactions</span><strong id="act-reactions">–</strong></div>
+                    <div class="activity-row"><span>👍 Likes</span><strong id="act-likes">–</strong></div>
+                    <div class="activity-row"><span>❤️ Loves</span><strong id="act-loves">–</strong></div>
+                    <div class="activity-row"><span>😂 Laughs</span><strong id="act-laughs">–</strong></div>
+                </div>
+                <div class="h-widget">
+                    <h3>🏷️ Categories</h3>
+                    <div id="cat-breakdown" class="cat-list"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ─── TOAST ─── -->
+    <div id="toast"></div>
+
+    <!-- ─── EDIT MODAL ─── -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal" style="max-width:480px;">
+            <div class="modal-title">✏️ Edit Secret</div>
+            <div class="modal-sub">Enter your secret code to update.</div>
+            <div class="form-group">
+                <label class="form-label">Updated Text</label>
+                <textarea id="edit-text" placeholder="Updated confession..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Secret Code</label>
+                <input type="password" id="edit-code" placeholder="Your secret code">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost" onclick="closeModal('edit-modal')">Cancel</button>
+                <button class="btn-primary" onclick="confirmEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── DELETE MODAL ─── -->
+    <div class="modal-overlay" id="delete-modal">
+        <div class="modal" style="max-width:400px;">
+            <div class="modal-title">🗑️ Delete Secret</div>
+            <div class="modal-sub">This cannot be undone. Enter your secret code to confirm.</div>
+            <div class="form-group">
+                <label class="form-label">Secret Code</label>
+                <input type="password" id="delete-code" placeholder="Your secret code">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost" onclick="closeModal('delete-modal')">Cancel</button>
+                <button class="btn-primary" style="background:var(--danger);" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="history.js"></script>
+</body>
+
+</html>
